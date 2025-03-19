@@ -1,13 +1,13 @@
 package xurls4cj
-
+/*
 import std.regex.*
 
 
 	// pathCont is based on https://www.rfc-editor.org/rfc/rfc3987#section-2.2
 	// but does not match separators anywhere or most puncutation in final position,
 	// to avoid creating asymmetries like
-	// "Did you know that **<a href="...">https://example.com/**</a> is reserved for documentation?"
-	// from "Did you know that **https://example.com/** is reserved for documentation?".
+	// "Did you know that <a href="...">https://example.com/</a> is reserved for documentation?"
+	// from "Did you know that https://example.com/ is reserved for documentation?".
 const unreservedChar = "a-zA-Z0-9\\-._~"
 const endUnreservedChar = "a-zA-Z0-9\\-_~"
 const midSubDelimChar = "!$&'*+,;="
@@ -110,7 +110,7 @@ func strictExp(): String { //TODO
     let schemes = "(?:(?i)(?:" + anyOf(Schemes) + "|" + anyOf(schemesUnofficial) + ")://|" + anyOf(schemesNoAuthority) + ":)"
     return schemes + pathCont
 }
-/*
+
 func relaxedExp(): String {
     let asciiTLDs: Array<String> =[]
     let unicodeTLDs: Array<String> = []

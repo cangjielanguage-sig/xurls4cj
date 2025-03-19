@@ -50,17 +50,17 @@ func removeRune(ranges: ArrayList<(UInt32, UInt32)>, cp: UInt32): ArrayList<(UIn
     return ranges
 }
 
-func characterClassContents(ranges: ArrayList<(UInt32,UInt32)>): String {
-    var str: String = ""
+func characterClassContents(ranges: ArrayList<(UInt32,UInt32)>): StringBuilder {
+    var builder = StringBuilder()
     for(i in 0..ranges.size){
-        str += "\\u{" + ranges[i][0].toString() + "}"
+        builder.append(Rune(ranges[i][0]))
         if(ranges[i][0] == ranges[i][1]){
             continue
         }
-        str += "-"
-        str += "\\u{" + ranges[i][1].toString() + "}"
+        builder.append("-")
+        builder.append(Rune(ranges[i][1]))
     }
-    return str
+    return builder
 }
 
 
@@ -102,8 +102,8 @@ func writeUnicode(){
         puncFreeRanges = removeRune(puncFreeRanges, puncList[i])
     }
 
-    let allowedUcsChar = characterClassContents(sepFreeRanges)
-    let allowedUcsCharMinusPunc = characterClassContents(puncFreeRanges)
+    let allowedUcsChar = characterClassContents(sepFreeRanges).toString()
+    let allowedUcsCharMinusPunc = characterClassContents(puncFreeRanges).toString()
     
     var f: File = File(unicodePath, OpenOption.CreateOrTruncate(true))
     if(f.canWrite()){
