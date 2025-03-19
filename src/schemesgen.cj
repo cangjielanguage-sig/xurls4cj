@@ -8,7 +8,7 @@ import std.io.*
 import std.log.*
 import std.os.*
 
-const path = "./src/schemes.cj"
+const schemePath = "./src/schemes.cj"
 
 var schemesTmpl = """
 package xurls4cj
@@ -47,6 +47,7 @@ func schemeList(): ArrayList<String>{
     for(line in lines[1..lines.size-1]) {
         let record = line.split(",")
         if(record[0].contains("OBSOLETE") || record[0].contains(" ")) {
+            // skip obsolete schemes and blank cells; note the scheme column is abused
             continue
         }
         schemes.append(record[0])
@@ -56,7 +57,7 @@ func schemeList(): ArrayList<String>{
 }
 
 func writeSchemes(schemes: ArrayList<String>) {
-    var f: File = File(path, OpenOption.CreateOrTruncate(true))
+    var f: File = File(schemePath, OpenOption.CreateOrTruncate(true))
     if(f.canWrite()){
 
         for(i in 0..schemes.size) {
@@ -72,5 +73,7 @@ func writeSchemes(schemes: ArrayList<String>) {
 
         f.write(schemesTmpl.toArray())
         f.close()
+    }else{
+        throw Exception("cannot write to ${schemePath}")
     }
 }

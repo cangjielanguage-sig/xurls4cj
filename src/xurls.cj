@@ -105,12 +105,12 @@ func anyOf(arr: Array<String>): String {
     b.append(")")
     return b.toString()
 }
-/*
+
 func strictExp(): String { //TODO
     let schemes = "(?:(?i)(?:" + anyOf(Schemes) + "|" + anyOf(schemesUnofficial) + ")://|" + anyOf(schemesNoAuthority) + ":)"
     return schemes + pathCont
 }
-
+/*
 func relaxedExp(): String {
     let asciiTLDs: Array<String> =[]
     let unicodeTLDs: Array<String> = []
