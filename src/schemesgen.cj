@@ -9,7 +9,6 @@ import std.log.*
 import std.os.*
 
 const schemePath = "./src/schemes.cj"
-
 var schemesTmpl = """
 package xurls4cj
 
@@ -17,25 +16,25 @@ package xurls4cj
 //
 // Source: https://www.iana.org/assignments/uri-schemes/uri-schemes-1.csv
     
-let Schemes: Array<String> = [
+let schemes: Array<String> = [
 """
 
-func schemeList(): ArrayList<String>{
+func schemeList(): ArrayList<String> {
     let logger: SimpleLogger = SimpleLogger()
     var tls_config = TlsClientConfig()
     tls_config.verifyMode = CertificateVerifyMode.TrustAll
     let client = ClientBuilder().tlsConfig(tls_config).build()
     let resp = client.get("https://www.iana.org/assignments/uri-schemes/uri-schemes-1.csv")
-    if(resp.status != HttpStatusCode.STATUS_OK){
+    if (resp.status != HttpStatusCode.STATUS_OK) {
         logger.log(LogLevel.ERROR, "get scheme list failed, status code is ${resp.status}")
     }
 
     let buf = Array<UInt8>(4096, item: 0)
     var bytesRead = 1
     var data: String = ""
-    while(bytesRead > 0){
+    while (bytesRead > 0) {
         bytesRead = resp.body.read(buf)
-        if(bytesRead > 0) {
+        if (bytesRead > 0) {
             data += String.fromUtf8(buf[0..bytesRead])
         }
     }
@@ -44,9 +43,9 @@ func schemeList(): ArrayList<String>{
     let lines = data.split("\n")
     let schemes = ArrayList<String>(lines.size)
 
-    for(line in lines[1..lines.size-1]) {
+    for (line in lines[1..lines.size - 1]) {
         let record = line.split(",")
-        if(record[0].contains("OBSOLETE") || record[0].contains(" ")) {
+        if (record[0].contains("OBSOLETE") || record[0].contains(" ")) {
             // skip obsolete schemes and blank cells; note the scheme column is abused
             continue
         }
@@ -58,13 +57,12 @@ func schemeList(): ArrayList<String>{
 
 func writeSchemes(schemes: ArrayList<String>) {
     var f: File = File(schemePath, OpenOption.CreateOrTruncate(true))
-    if(f.canWrite()){
-
-        for(i in 0..schemes.size) {
-            schemesTmpl += ( "    \"${schemes[i]}\"")
-            if(i < schemes.size-1) {
+    if (f.canWrite()) {
+        for (i in 0..schemes.size) {
+            schemesTmpl += ("    \"${schemes[i]}\"")
+            if (i < schemes.size - 1) {
                 schemesTmpl += ", \n"
-            }else{
+            } else {
                 schemesTmpl += "\n"
             }
         }
@@ -73,7 +71,7 @@ func writeSchemes(schemes: ArrayList<String>) {
 
         f.write(schemesTmpl.toArray())
         f.close()
-    }else{
+    } else {
         throw Exception("cannot write to ${schemePath}")
     }
 }
