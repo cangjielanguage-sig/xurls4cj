@@ -160,8 +160,13 @@ func relaxed(): Regex{
 	return relaxedRe
 }
 
-func strictMatchingScheme(exp: String): Regex{
+func strictMatchingScheme(exp: String): (Regex, String){
 	let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
-	let re = Regex(strictMatching)
-	return re
+	try{
+        let re = Regex(strictMatching)
+	    return (re, "")
+    }catch(e: RegexException){
+        return (Regex(""), e.toString())
+    }
+
 }
