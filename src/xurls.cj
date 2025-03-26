@@ -115,8 +115,8 @@ func strictExp(): String {
     return schemes + pathCont
 }
 
-// 宽松匹配 URL 和邮箱地址的正则表达式
-func relaxedExp(): (String, String) {
+// 宽松匹配 URL 的正则表达式
+func relaxedExp(): Array<Regex> {
     var asciiTLDs: Array<String> = []
     var unicodeTLDs: Array<String> = []
 
@@ -141,38 +141,48 @@ func relaxedExp(): (String, String) {
     let webURL = hostName + port + "(?:/" + pathCont + "|/)?"
     let email = "(?:[a-zA-Z0-9._%\\-+]+@" + domain + ")"
 
-    return (webURL, email)
+    // 由于字符串长度超出了正则引擎限制，以数组形式分别保存
+    let regexStrict = Regex(strictExp())
+    let regexIPv6 = Regex(ipv6AddrMinusEmpty)
+    let regexEmail = Regex(email)
+    let regexWebURL = Regex(webURL)
+ 
+    return Array<Regex>([regexStrict, regexIPv6, regexEmail, regexWebURL])
 }
 
 // 严格匹配 URL
-func strict(): Regex {
-    let strictRe = Regex(strictExp())
-    return strictRe
+func strict(text: String): String{
+    let md = Regex(strictExp()).matcher(text).find()
+    match (md) {
+        case Some(md) => return md.matchStr()
+        case None => return ""
+    }
 }
 
 // 宽松匹配，除严格匹配外可匹配部分URL、邮箱、IP地址
-// 但由于字符串长度超出了正则引擎限制，返回的是数组
-func relaxed(): Array<Regex> {
-    try {
-        let regexStrict = Regex(strictExp())
-        let regexWebURL = Regex(relaxedExp()[0])
-        let regexEmail = Regex(relaxedExp()[1])
-        let regexIPv6 = Regex(ipv6AddrMinusEmpty)
-
-        let regexList = Array<Regex>([regexStrict, regexWebURL, regexEmail, regexIPv6])
-        return regexList
-    } catch (e: RegexException) {
-        throw e
-    }    
+func relaxed(text: String): String{
+    for (re in relaxedExp()) {
+        let md = re.matcher(text).find()
+        match (md) {
+            case Some(md) => 
+                return md.matchStr()
+            case None => continue
+        }
+    }
+    return ""
 }
 
 // 严格匹配 URL scheme
-func strictMatchingScheme(exp: String): (Regex, String) {
+func strictMatchingScheme(exp: String, text: String): (String, String) {
     let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
     try {
         let re = Regex(strictMatching)
-        return (re, "")
+        let md = re.matcher(text).find()
+        match (md) {
+            case Some(md) => return (md.matchStr(), "")
+            case None => return ("", "")
+        }
     } catch (e: RegexException) {
-        return (Regex(""), e.toString())
+        return ("", e.toString())
     }
 }
