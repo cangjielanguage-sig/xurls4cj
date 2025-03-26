@@ -11,11 +11,6 @@ package xurls4cj
 
 """
 
-// removeRune accepts a slice of inclusive code point ranges (in ascending order)
-// and returns a new slice that is equivalent except for excluding a specified rune
-// by removing/replacing/splitting any range containing it.
-// Its linear searches over the ranges (including those added by previous invocations)
-// are inefficient, but acceptable because this code runs only at build time.
 func removeRune(ranges: ArrayList<(UInt32, UInt32)>, cp: UInt32): ArrayList<(UInt32, UInt32)> {
     var i = 0
     while (i < ranges.size) {
@@ -27,16 +22,16 @@ func removeRune(ranges: ArrayList<(UInt32, UInt32)>, cp: UInt32): ArrayList<(UIn
         }
 
         if (cp == ranges[i][0] && cp == ranges[i][1]) {
-            // Remove this single-element range.
+            // 移除该单个元素
             ranges.remove(i)
         } else if (cp == ranges[i][0]) {
-            // Remove the first element of this range.
+            // 移除该范围的第一个元素
             ranges[i] = (ranges[i][0] + 1, ranges[i][1])
         } else if (cp == ranges[i][1]) {
-            // Remove the last element of this range.
+            // 移除该范围的最后一个元素
             ranges[i] = (ranges[i][0], ranges[i][1] - 1)
         } else {
-            // Split this range.
+            // 分割范围
             let (lo, hi) = ranges[i]
             ranges.insert(i, (lo, cp - 1))
             ranges.insert(i + 1, (cp + 1, hi))
@@ -63,7 +58,7 @@ func characterClassContents(ranges: ArrayList<(UInt32, UInt32)>): StringBuilder 
 }
 
 func writeUnicode() {
-    // rfc3987Ranges contains the ranges of valid code points specified by RFC 3987.
+    // rfc3987Ranges 包含 rfc3987 指定的有效代码点的范围
     let rfc3987_ranges = ArrayList<(UInt32, UInt32)>(
         [
             (0x000A0, 0x0D7FF),
@@ -137,13 +132,13 @@ func writeUnicode() {
         0x16A6F, 0x16AF5, 0x16B37, 0x16B38, 0x16B39, 0x16B3A, 0x16B3B, 0x16B44, 0x16E97, 0x16E98, 0x16E99, 0x16E9A,
         0x16FE2, 0x1BC9F, 0x1DA87, 0x1DA88, 0x1DA89, 0x1DA8A, 0x1DA8B, 0x1E95E, 0x1E95F]
 
-    // sepFreeRanges excludes separators from rfc3987Ranges.
+    // sepFreeRanges 从 rfc3987Ranges 中排除分隔符
     var sepFreeRanges = rfc3987_ranges.clone()
     for (i in 0..sepList.size) {
         sepFreeRanges = removeRune(sepFreeRanges, sepList[i])
     }
 
-    // puncFreeRanges excludes punctuation from sepFreeRanges.
+    // puncFreeRanges 从 sepFreeRanges 中排除标点符号
     var puncFreeRanges = sepFreeRanges.clone()
     for (i in 0..puncList.size) {
         puncFreeRanges = removeRune(puncFreeRanges, puncList[i])

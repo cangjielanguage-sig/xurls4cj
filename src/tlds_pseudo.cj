@@ -1,13 +1,12 @@
 package xurls4cj
 
-// PseudoTLDs is a sorted list of some widely used unofficial TLDs.
-//
-// Sources:
+// 广泛使用的非官方顶级域名
+// 源自:
 //   - https://en.wikipedia.org/wiki/Pseudo-top-level_domain
 //   - https://en.wikipedia.org/wiki/Category:Pseudo-top-level_domains
 //   - https://tools.ietf.org/html/draft-grothoff-iesg-special-use-p2p-names-00
 //   - https://www.iana.org/assignments/special-use-domain-names/special-use-domain-names.xhtml
-var pseudoTLDs: Array<String> = [
+let pseudoTLDs: Array<String> = [
 	"bit",       // Namecoin
 	"example",   // Example domain
 	"exit",      // Tor exit node

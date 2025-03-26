@@ -12,9 +12,9 @@ const schemePath = "./src/schemes.cj"
 var schemesTmpl = """
 package xurls4cj
 
-// Schemes is a sorted list of all IANA assigned schemes.
-//
-// Source: https://www.iana.org/assignments/uri-schemes/uri-schemes-1.csv
+// 所有 IANA 分配的 schemes
+// 由 schemes.cj 生成
+// 源自 https://www.iana.org/assignments/uri-schemes/uri-schemes-1.csv
     
 let schemes: Array<String> = [
 """
@@ -46,7 +46,7 @@ func schemeList(): ArrayList<String> {
     for (line in lines[1..lines.size - 1]) {
         let record = line.split(",")
         if (record[0].contains("OBSOLETE") || record[0].contains(" ")) {
-            // skip obsolete schemes and blank cells; note the scheme column is abused
+            // 跳过obsolete schemes和空白单元格
             continue
         }
         schemes.append(record[0])
