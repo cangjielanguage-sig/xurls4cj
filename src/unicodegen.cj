@@ -3,9 +3,10 @@ package xurls4cj
 import encoding.hex.*
 import std.collection.*
 import std.fs.*
+import std.os.*
 import std.unicode.*
 
-const unicodePath = "./src/unicode.cj"
+let unicodePath = currentDir().info.path.join("src").join("unicode.cj")
 var unicodeTmpl = """
 package xurls4cj
 

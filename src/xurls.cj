@@ -137,7 +137,7 @@ func relaxedExp(): Array<Regex> {
     let webURL = hostName + port + "(?:/" + pathCont + "|/)?"
     let email = "(?:[a-zA-Z0-9._%\\-+]+@" + domain + ")"
 
-    // The length of the string exceeds the RE engine limit, so use array.
+    // The length of the string exceeds the Regex() limit, so use array.
     let regexStrict = Regex(strictExp())
     let regexIPv6 = Regex(ipv6AddrMinusEmpty)
     let regexEmail = Regex(email)
@@ -148,7 +148,7 @@ func relaxedExp(): Array<Regex> {
 
 public class Xurls {
 
-    public Xurls() {}
+    public init() {}
 
     // Strict URL matching function
     public func strict(text: String): String {

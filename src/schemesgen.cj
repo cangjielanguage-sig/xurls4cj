@@ -8,7 +8,7 @@ import std.io.*
 import std.log.*
 import std.os.*
 
-const schemePath = "./src/schemes.cj"
+let schemePath = currentDir().info.path.join("src").join("schemes.cj")
 var schemesTmpl = """
 package xurls4cj
 

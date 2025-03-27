@@ -2,6 +2,7 @@ package xurls4cj.test
 
 import std.collection.*
 import std.fs.*
+import std.os.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import xurls4cj.*
@@ -65,15 +66,17 @@ public class SchemegenTest {
 
     @TestCase
     public func test_write_schemes() {
-        let path = "../schemes.cj"
-        let schemeList = schemeList()
-        //writeSchemes(schemeList)
-        @Assert(File.exists(path),true)
-
-        let content = String.fromUtf8(File.readFrom(path))
-        @Expect(content.contains("package xurls4cj"))
-        for (i in 0..schemeList.size) {
-            @Expect(schemes[i], schemeList[i])
+        let path = currentDir().info.path.join("src").join("schemes.cj")
+        try {
+            let schemeList = schemeList()
+            writeSchemes(schemeList)
+            let content = String.fromUtf8(File.readFrom(path))
+            @Expect(content.contains("package xurls4cj"))
+            for (i in 0..schemeList.size) {
+                @Expect(schemes[i], schemeList[i])
+            }
+        } catch (_: FSException) {
+            // skip test when serving as a third-party library
         }
     }
 }

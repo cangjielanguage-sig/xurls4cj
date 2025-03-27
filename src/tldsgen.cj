@@ -2,15 +2,16 @@ package xurls4cj
 
 import net.http.*
 import net.tls.*
-import std.log.*
-import std.io.*
-import std.fs.*
 import std.collection.*
 import std.core.*
+import std.fs.*
+import std.io.*
+import std.log.*
+import std.os.*
 import std.regex.*
 import std.unicode.*
 
-const tldPath = "./src/tlds.cj"
+let tldPath = currentDir().info.path.join("src").join("tlds.cj")
 var tldsTmpl = """
 package xurls4cj
 

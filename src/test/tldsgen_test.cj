@@ -2,6 +2,7 @@ package xurls4cj.test
 
 import std.collection.*
 import std.fs.*
+import std.os.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import xurls4cj.*
@@ -36,13 +37,19 @@ public class TldsgenTest {
 
     @TestCase
     public func test_write_tlds() {
-        let path = "./src/tlds.cj"
-        let tldList = tldList()
-        //writeTlds(tldList)
-        @Assert(File.exists(path),true)
+        let path = currentDir().info.path.join("src").join("tlds.cj")
+        try {
+            let tldList = tldList()
+            //writeTlds(tldList)
+            let content = String.fromUtf8(File.readFrom(path))
+            @Expect(content.contains("package xurls4cj"))
 
-        let content = String.fromUtf8(File.readFrom(path))
-        @Expect(content.contains("package xurls4cj"))
-        //@Expect(TLDs.toString(), tldList.toString())
+            // TODO IllegalArgumentException: Invalid utf8 byte sequence.
+            //for (i in 0..tldList.size) {
+            //    @Expect(TLDs[i], tldList[i])
+            //}
+        } catch (_: FSException) {
+            // skip test when serving as a third-party library
+        }
     }
 }
