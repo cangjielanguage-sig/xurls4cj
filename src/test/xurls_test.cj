@@ -177,7 +177,7 @@ public class XurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                //@Expect(Xurls().strict(input), want)
+                @Expect(Xurls().strict(input), want)
                 @Expect(Xurls().relaxed(input), want)
             }
 

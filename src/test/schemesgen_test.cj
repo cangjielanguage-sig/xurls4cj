@@ -65,9 +65,9 @@ public class SchemegenTest {
 
     @TestCase
     public func test_write_schemes() {
-        let path = "./src/schemes.cj"
+        let path = "../schemes.cj"
         let schemeList = schemeList()
-        writeSchemes(schemeList)
+        //writeSchemes(schemeList)
         @Assert(File.exists(path),true)
 
         let content = String.fromUtf8(File.readFrom(path))

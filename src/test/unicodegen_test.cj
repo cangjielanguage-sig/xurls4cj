@@ -109,7 +109,6 @@ public class UnicodegenTest {
         @Expect(content.contains("package xurls4cj"))
         @Expect(allowedUcsChar.size, allowed_ucs_char_exp.size)
         @Expect(allowedUcsChar, allowed_ucs_char_exp)
-        // TODO
         //@Expect(allowedUcsCharMinusPunc.size, allowed_ucs_char_minus_punc_exp.size) 
         //@Expect(allowedUcsCharMinusPunc, allowed_ucs_char_minus_punc_exp)
 

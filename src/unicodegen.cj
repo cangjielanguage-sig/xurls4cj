@@ -22,16 +22,16 @@ func removeRune(ranges: ArrayList<(UInt32, UInt32)>, cp: UInt32): ArrayList<(UIn
         }
 
         if (cp == ranges[i][0] && cp == ranges[i][1]) {
-            // 移除该单个元素
+			// Remove this single-element range
             ranges.remove(i)
         } else if (cp == ranges[i][0]) {
-            // 移除该范围的第一个元素
+			// Remove the first element of this range
             ranges[i] = (ranges[i][0] + 1, ranges[i][1])
         } else if (cp == ranges[i][1]) {
-            // 移除该范围的最后一个元素
+			// Remove the last element of this range
             ranges[i] = (ranges[i][0], ranges[i][1] - 1)
         } else {
-            // 分割范围
+			// Split this range
             let (lo, hi) = ranges[i]
             ranges.insert(i, (lo, cp - 1))
             ranges.insert(i + 1, (cp + 1, hi))
@@ -58,7 +58,7 @@ func characterClassContents(ranges: ArrayList<(UInt32, UInt32)>): StringBuilder 
 }
 
 func writeUnicode() {
-    // rfc3987Ranges 包含 rfc3987 指定的有效代码点的范围
+	// rfc3987Ranges contains the ranges of valid code points specified by RFC 3987
     let rfc3987_ranges = ArrayList<(UInt32, UInt32)>(
         [
             (0x000A0, 0x0D7FF),
@@ -132,13 +132,13 @@ func writeUnicode() {
         0x16A6F, 0x16AF5, 0x16B37, 0x16B38, 0x16B39, 0x16B3A, 0x16B3B, 0x16B44, 0x16E97, 0x16E98, 0x16E99, 0x16E9A,
         0x16FE2, 0x1BC9F, 0x1DA87, 0x1DA88, 0x1DA89, 0x1DA8A, 0x1DA8B, 0x1E95E, 0x1E95F]
 
-    // sepFreeRanges 从 rfc3987Ranges 中排除分隔符
+	// sepFreeRanges excludes separators from rfc3987Ranges
     var sepFreeRanges = rfc3987_ranges.clone()
     for (i in 0..sepList.size) {
         sepFreeRanges = removeRune(sepFreeRanges, sepList[i])
     }
 
-    // puncFreeRanges 从 sepFreeRanges 中排除标点符号
+	// puncFreeRanges excludes punctuation from sepFreeRanges
     var puncFreeRanges = sepFreeRanges.clone()
     for (i in 0..puncList.size) {
         puncFreeRanges = removeRune(puncFreeRanges, puncList[i])

@@ -22,7 +22,16 @@ public class TldsgenTest {
     @TestCase
     public func test_tld_list() {
         let tldList = tldList()
-        @Expect(tldList.size, 1453)
+        @Expect(tldList.size, 1454)
+        @Expect(tldList.contains("aaa"), true)
+        @Expect(tldList.contains("xn--"), false)
+        @Expect(tldList.contains("com"), true)
+        @Expect(tldList.contains("中国"), true)
+        @Expect(tldList.contains("한국"), true)
+        @Expect(tldList.contains("みんな"), true)
+        @Expect(tldList.contains("कॉम"), true)
+        @Expect(tldList.contains("الاردن"), true)
+        @Expect(tldList.contains("католик"), true)
     }
 
     @TestCase
