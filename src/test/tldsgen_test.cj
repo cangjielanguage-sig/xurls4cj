@@ -22,7 +22,7 @@ public class TldsgenTest {
     @TestCase
     public func test_tld_list() {
         let tldList = tldList()
-        @Expect(tldList.size, 1454)
+        @Expect(tldList.size, 1453)
     }
 
     @TestCase

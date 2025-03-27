@@ -2,7 +2,6 @@ package xurls4cj
 
 import std.collection.*
 import std.regex.*
-import std.sync.*
 
 // pathCont 基于 https://www.rfc-editor.org/rfc/rfc3987#section-2.2
 const unreservedChar = "a-zA-Z0-9\\-._~" // 非保留字符
@@ -123,7 +122,7 @@ func relaxedExp(): Array<Regex> {
     for (i in 0..TLDs.size) {
         if (TLDs[i][0] >= 128) {
             asciiTLDs = TLDs[0..i]
-            unicodeTLDs = TLDs[(i + 1)..TLDs.size]
+            unicodeTLDs = TLDs[i..TLDs.size]
             break
         }
     }
@@ -152,7 +151,7 @@ func relaxedExp(): Array<Regex> {
 
 public class Xurls {
 
-    public init() {}
+    public Xurls() {}
 
     // 严格匹配 URL
     public func strict(text: String): String {

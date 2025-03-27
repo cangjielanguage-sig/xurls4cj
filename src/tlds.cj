@@ -1276,7 +1276,6 @@ let TLDs: Array<String> = [
     "xerox", 
     "xihuan", 
     "xin", 
-    "", 
     "xxx", 
     "xyz", 
     "yachts", 
