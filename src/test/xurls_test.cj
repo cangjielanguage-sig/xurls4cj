@@ -195,11 +195,6 @@ public class XurlsTest {
             ("3ffe:2a00:100:7031::1", ""),
             ("test.foo.com:8080/path", ""),
             ("foo@bar.com", "")
-
-            // An IP address in URI host position must be bracketed unless it is IPv4.
-            // https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2
-            // TODO: Implement this restriction, ideally without matching the "http://1080" prefix.
-            //{"http://1080::8:800:200c:417a/path", ""},
         ]
 
         for (c in strictTestCases) {
@@ -246,7 +241,6 @@ public class XurlsTest {
 
             // https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml
             ("::1", "true"),
-            //("::", "true"),
             ("::ffff:0:0", "true"),
             ("64:ff9b::", "true"),
             ("64:ff9b:1::", "true"),
@@ -313,10 +307,6 @@ public class XurlsTest {
             ("2001:db8:aaaa:bbbb:cccc:dddd:eeee:AAAA", "true"),
             ("2001:db8:aaaa:bbbb:cccc:dddd:eeee:AaAa", "true"),
 
-            // An IP address in URI host position must be bracketed unless it is IPv4.
-            // https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2
-            // TODO: Implement this restriction, ideally without matching the "http://1080" prefix.
-            //("http://1080::8:800:200c:417a/path", "1080::8:800:200c:417a"),
 
             ("foo.com:8080", "true"),
             ("foo.com:8080/path", "true"),
@@ -403,6 +393,7 @@ public class XurlsTest {
             ("MAILTO:foo", "true"),
             ("sms:123", "")
         ]
+        
         for (c in testCases) {
             let want = wantStr(c[0], c[1])
             
