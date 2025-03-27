@@ -6,7 +6,7 @@ import std.unittest.testmacro.*
 import xurls4cj.*
 
 @Test
-public class xurlsTest {
+public class XurlsTest {
     let constantTestCases: Array<(String, String)> = [
         ("", ""),
         (" ", ""),
@@ -177,8 +177,8 @@ public class xurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(strict(input), want)
-                @Expect(relaxed(input), want)
+                @Expect(Xurls().strict(input), want)
+                @Expect(Xurls().relaxed(input), want)
             }
 
         }
@@ -207,7 +207,7 @@ public class xurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(strict(input), want)
+                @Expect(Xurls().strict(input), want)
             }
 
         }
@@ -364,7 +364,7 @@ public class xurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(relaxed(input), want)
+                @Expect(Xurls().relaxed(input), want)
             }
         }
     }
@@ -380,7 +380,7 @@ public class xurlsTest {
         ]
 
         for (c in test) {
-            let err = strictMatchingScheme(c[0], "a")[1]
+            let err = Xurls().strictMatchingScheme(c[0], "a")[1]
             if (c[1] && err == "") {
                 @FailExpect("StrictMatchingScheme(\"${c[0]}\") did not error as expected")
             } else if (!c[1] && err != "") {
@@ -408,7 +408,7 @@ public class xurlsTest {
             
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(strictMatchingScheme("http://|ftps?://|mailto:", input)[0], want)
+                @Expect(Xurls().strictMatchingScheme("http://|ftps?://|mailto:", input)[0], want)
             }
         }
     }
@@ -426,7 +426,7 @@ public class xurlsTest {
             let want = wantStr(c[0], c[1])
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(strictMatchingScheme(anyScheme, input)[0], want)
+                @Expect(Xurls().strictMatchingScheme(anyScheme, input)[0], want)
             }
         }
     }

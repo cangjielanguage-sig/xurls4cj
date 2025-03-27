@@ -7,7 +7,7 @@ import std.unittest.testmacro.*
 import xurls4cj.*
 
 @Test
-public class schemegenTest {
+public class SchemegenTest {
     @TestCase
     public func test_scheme_list() {
         let schemeList = schemeList()

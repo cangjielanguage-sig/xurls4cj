@@ -150,39 +150,44 @@ func relaxedExp(): Array<Regex> {
     return Array<Regex>([regexStrict, regexIPv6, regexEmail, regexWebURL])
 }
 
-// 严格匹配 URL
-func strict(text: String): String{
-    let md = Regex(strictExp()).matcher(text).find()
-    match (md) {
-        case Some(md) => return md.matchStr()
-        case None => return ""
-    }
-}
+public class Xurls {
 
-// 宽松匹配，除严格匹配外可匹配部分URL、邮箱、IP地址
-func relaxed(text: String): String{
-    for (re in relaxedExp()) {
-        let md = re.matcher(text).find()
+    public init() {}
+
+    // 严格匹配 URL
+    public func strict(text: String): String {
+        let md = Regex(strictExp()).matcher(text).find()
         match (md) {
-            case Some(md) => 
-                return md.matchStr()
-            case None => continue
+            case Some(md) => return md.matchStr()
+            case None => return ""
         }
     }
-    return ""
-}
 
-// 严格匹配 URL scheme
-func strictMatchingScheme(exp: String, text: String): (String, String) {
-    let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
-    try {
-        let re = Regex(strictMatching)
-        let md = re.matcher(text).find()
-        match (md) {
-            case Some(md) => return (md.matchStr(), "")
-            case None => return ("", "")
+    // 宽松匹配，除严格匹配外可匹配部分URL、邮箱、IP地址
+    public func relaxed(text: String): String {
+        for (re in relaxedExp()) {
+            let md = re.matcher(text).find()
+            match (md) {
+                case Some(md) => 
+                    return md.matchStr()
+                case None => continue
+            }
         }
-    } catch (e: RegexException) {
-        return ("", e.toString())
+        return ""
+    }
+
+    // 严格匹配 URL scheme
+    public func strictMatchingScheme(exp: String, text: String): (String, String) {
+        let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
+        try {
+            let re = Regex(strictMatching)
+            let md = re.matcher(text).find()
+            match (md) {
+                case Some(md) => return (md.matchStr(), "")
+                case None => return ("", "")
+            }
+        } catch (e: RegexException) {
+            return ("", e.toString())
+        }
     }
 }
