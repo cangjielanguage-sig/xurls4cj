@@ -39,7 +39,7 @@ public class TldsgenTest {
     public func test_write_tlds() {
         let path = currentDir().info.path.join("src").join("tlds.cj")
         try {
-            let tldList = tldList()
+            //let tldList = tldList()
             //writeTlds(tldList)
             let content = String.fromUtf8(File.readFrom(path))
             @Expect(content.contains("package xurls4cj"))

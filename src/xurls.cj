@@ -146,44 +146,40 @@ func relaxedExp(): Array<Regex> {
     return Array<Regex>([regexStrict, regexIPv6, regexEmail, regexWebURL])
 }
 
-public class Xurls {
 
-    public init() {}
+// Strict URL matching function
+public func strict(text: String): String {
+    let md = Regex(strictExp()).matcher(text).find()
+    match (md) {
+        case Some(md) => return md.matchStr()
+        case None => return ""
+    }
+}
 
-    // Strict URL matching function
-    public func strict(text: String): String {
-        let md = Regex(strictExp()).matcher(text).find()
+// Relaxed URL matching function (includes emails and IPs)
+public func relaxed(text: String): String {
+    for (re in relaxedExp()) {
+        let md = re.matcher(text).find()
         match (md) {
-            case Some(md) => return md.matchStr()
-            case None => return ""
+            case Some(md) => 
+                return md.matchStr()
+            case None => continue
         }
     }
+    return ""
+}
 
-    // Relaxed URL matching function (includes emails and IPs)
-    public func relaxed(text: String): String {
-        for (re in relaxedExp()) {
-            let md = re.matcher(text).find()
-            match (md) {
-                case Some(md) => 
-                    return md.matchStr()
-                case None => continue
-            }
+// Strict URL scheme matching function
+public func strictMatchingScheme(exp: String, text: String): (String, String) {
+    let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
+    try {
+        let re = Regex(strictMatching)
+        let md = re.matcher(text).find()
+        match (md) {
+            case Some(md) => return (md.matchStr(), "")
+            case None => return ("", "")
         }
-        return ""
-    }
-
-    // Strict URL scheme matching function
-    public func strictMatchingScheme(exp: String, text: String): (String, String) {
-        let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
-        try {
-            let re = Regex(strictMatching)
-            let md = re.matcher(text).find()
-            match (md) {
-                case Some(md) => return (md.matchStr(), "")
-                case None => return ("", "")
-            }
-        } catch (e: RegexException) {
-            return ("", e.toString())
-        }
+    } catch (e: RegexException) {
+        return ("", e.toString())
     }
 }

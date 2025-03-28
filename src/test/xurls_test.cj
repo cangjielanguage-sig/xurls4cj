@@ -177,8 +177,8 @@ public class XurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(Xurls().strict(input), want)
-                @Expect(Xurls().relaxed(input), want)
+                @Expect(strict(input), want)
+                @Expect(relaxed(input), want)
             }
 
         }
@@ -202,7 +202,7 @@ public class XurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(Xurls().strict(input), want)
+                @Expect(strict(input), want)
             }
 
         }
@@ -354,7 +354,7 @@ public class XurlsTest {
 
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(Xurls().relaxed(input), want)
+                @Expect(relaxed(input), want)
             }
         }
     }
@@ -370,7 +370,7 @@ public class XurlsTest {
         ]
 
         for (c in test) {
-            let err = Xurls().strictMatchingScheme(c[0], "a")[1]
+            let err = strictMatchingScheme(c[0], "a")[1]
             if (c[1] && err == "") {
                 @FailExpect("StrictMatchingScheme(\"${c[0]}\") did not error as expected")
             } else if (!c[1] && err != "") {
@@ -399,7 +399,7 @@ public class XurlsTest {
             
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(Xurls().strictMatchingScheme("http://|ftps?://|mailto:", input)[0], want)
+                @Expect(strictMatchingScheme("http://|ftps?://|mailto:", input)[0], want)
             }
         }
     }
@@ -417,7 +417,7 @@ public class XurlsTest {
             let want = wantStr(c[0], c[1])
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(Xurls().strictMatchingScheme(anyScheme, input)[0], want)
+                @Expect(strictMatchingScheme(anyScheme, input)[0], want)
             }
         }
     }
