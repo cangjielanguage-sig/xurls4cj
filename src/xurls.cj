@@ -133,15 +133,15 @@ func relaxedExp(): Array<Regex> {
     let tlds = "(?:(?i)" + punycode + "|" + anyOf(asciiAndPseudoTLDs) + "\\b|" + anyOf(unicodeTLDs) + ")"
     let domain = subdomain + tlds
 
-    let hostName = "(?:" + domain + "|\\[" + ipv6Addr + "\\]|\\b" + ipv4Addr + "\\b)"
+    let hostName = "(?:" + domain + "|\\[" + ipv6Addr + "\\])"
     let webURL = "(?<![a-zA-Z0-9._%\\-+@:])" + hostName + port + "(?:/" + pathCont + "|/)?"
     let email = "(?:[a-zA-Z0-9._%\\-+]+@" + domain + ")"
 
     // The length of the string exceeds the Regex() limit, so use array.
     let regexStrict = Regex(strictExp())
-    let regexWebURL = Regex(webURL)
+    let regexIPv6 = Regex(ipAddrMinusEmpty)
     let regexEmail = Regex(email)
-    let regexIPv6 = Regex(ipv6AddrMinusEmpty)
+    let regexWebURL = Regex(webURL)
  
     return Array<Regex>([regexStrict, regexWebURL, regexEmail, regexIPv6])
 }
@@ -190,7 +190,7 @@ public func strictAll(text: String): ArrayList<String> {
     let result = ArrayList<String>()
     match (md) {
         case Some(md) => 
-            for (r in md){
+            for (r in md) {
                 result.append(r.matchStr())
             }
             return result
@@ -205,7 +205,7 @@ public func relaxedAll(text: String): ArrayList<String> {
         let md = re.matcher(text).findAll()
         match (md) {
             case Some(md) => 
-                for (r in md){
+                for (r in md) {
                     result.append(r.matchStr())
                 }
             case None => continue
@@ -224,7 +224,7 @@ public func strictMatchingSchemeAll(scheme: String, text: String): (ArrayList<St
         let md = re.matcher(text).findAll()
         match (md) {
             case Some(md) => 
-                for (r in md){
+                for (r in md) {
                     result.append(r.matchStr())
                 }
                 return (result, "")
