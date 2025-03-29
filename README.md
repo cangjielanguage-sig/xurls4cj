@@ -12,6 +12,7 @@
 ## 介绍
 
 xurls4cj 使用正则表达式从文本中提取 URL。
+
 项目参考自：https://github.com/mvdan/xurls
 
 ### 项目特性
@@ -203,7 +204,7 @@ https://secure-site.org
 ## 约束与限制
 在下述版本验证通过：
 ```shell
-    Cangjie Version: 0.53.18
+Cangjie Version: 0.53.18
 ```
 
 ## 开源协议
