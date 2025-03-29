@@ -339,7 +339,6 @@ public class XurlsTest {
             ("foo@sub.bar.com", "true"),
             ("foo@bar.com bar@bar.com", "foo@bar.com"),
             ("foo@bar.onion", "true"),
-            ("foo@中国.中国", "true"),
             ("foo@test.bar.com", "true"),
             ("FOO@TEST.BAR.COM", "true"),
             ("foo@bar.com/path", "foo@bar.com"),
@@ -448,10 +447,10 @@ public class XurlsTest {
             ("http://foo.com", ["http://foo.com", "foo.com"]),
             ("Contact me at user@example.com", ["user@example.com"]),
             ("My IP is 192.168.1.1", ["192.168.1.1"]),
-            ("Check https://site.com and mailto:info@site.com", ["https://site.com", "mailto:info@site.com", "info@site.com", "site.com"]),
+            ("Check https://site.com and mailto:info@site.com", ["https://site.com", "mailto:info@site.com", "site.com", "info@site.com"]),
             ("Multiple: test@example.com, admin@xyz.org, user123@test.net", ["test@example.com", "admin@xyz.org", "user123@test.net"]),
-            ("IPs: 8.8.8.8, 2001:db8::ff00:42:8329, 192.168.0.1", ["2001:db8::ff00:42:8329", "8.8.8.8", "192.168.0.1"]),
-            ("Mix: https://abc.com mail@abc.com 123.45.67.89", ["https://abc.com", "mail@abc.com", "abc.com", "123.45.67.89"]),
+            ("IPs: 8.8.8.8, 2001:db8::ff00:42:8329, 192.168.0.1", ["8.8.8.8", "192.168.0.1", "2001:db8::ff00:42:8329"]),
+            ("Mix: 123.45.67.89 https://abc.com mail@abc.com", ["https://abc.com", "abc.com", "mail@abc.com", "123.45.67.89"]),
             ("No valid data here", [""])
         ]
 

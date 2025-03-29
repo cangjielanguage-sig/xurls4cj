@@ -134,14 +134,14 @@ func relaxedExp(): Array<Regex> {
     let domain = subdomain + tlds
 
     let hostName = "(?:" + domain + "|\\[" + ipv6Addr + "\\]|\\b" + ipv4Addr + "\\b)"
-    let webURL = "(?<![a-zA-Z0-9._%\\-+@])" + hostName + port + "(?:/" + pathCont + "|/)?"
+    let webURL = "(?<![a-zA-Z0-9._%\\-+@:])" + hostName + port + "(?:/" + pathCont + "|/)?"
     let email = "(?:[a-zA-Z0-9._%\\-+]+@" + domain + ")"
 
     // The length of the string exceeds the Regex() limit, so use array.
     let regexStrict = Regex(strictExp())
-    let regexIPv6 = Regex(ipv6AddrMinusEmpty)
-    let regexEmail = Regex(email)
     let regexWebURL = Regex(webURL)
+    let regexEmail = Regex(email)
+    let regexIPv6 = Regex(ipv6AddrMinusEmpty)
  
     return Array<Regex>([regexStrict, regexWebURL, regexEmail, regexIPv6])
 }

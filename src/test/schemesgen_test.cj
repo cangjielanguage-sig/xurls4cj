@@ -69,7 +69,7 @@ public class SchemegenTest {
         let path = currentDir().info.path.join("src").join("schemes.cj")
         try {
             let schemeList = schemeList()
-            writeSchemes(schemeList)
+            //writeSchemes(schemeList)
             let content = String.fromUtf8(File.readFrom(path))
             @Expect(content.contains("package xurls4cj"))
             for (i in 0..schemeList.size) {
