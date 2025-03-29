@@ -134,7 +134,7 @@ func relaxedExp(): Array<Regex> {
     let domain = subdomain + tlds
 
     let hostName = "(?:" + domain + "|\\[" + ipv6Addr + "\\]|\\b" + ipv4Addr + "\\b)"
-    let webURL = hostName + port + "(?:/" + pathCont + "|/)?"
+    let webURL = "(?<![a-zA-Z0-9._%\\-+@])" + hostName + port + "(?:/" + pathCont + "|/)?"
     let email = "(?:[a-zA-Z0-9._%\\-+]+@" + domain + ")"
 
     // The length of the string exceeds the Regex() limit, so use array.
@@ -143,11 +143,10 @@ func relaxedExp(): Array<Regex> {
     let regexEmail = Regex(email)
     let regexWebURL = Regex(webURL)
  
-    return Array<Regex>([regexStrict, regexIPv6, regexEmail, regexWebURL])
+    return Array<Regex>([regexStrict, regexWebURL, regexEmail, regexIPv6])
 }
 
-
-// Strict URL matching function
+// Strict URL matching function for the first.
 public func strict(text: String): String {
     let md = Regex(strictExp()).matcher(text).find()
     match (md) {
@@ -156,7 +155,7 @@ public func strict(text: String): String {
     }
 }
 
-// Relaxed URL matching function (includes emails and IPs)
+// Relaxed URL matching function (includes emails and IPs) for the first.
 public func relaxed(text: String): String {
     for (re in relaxedExp()) {
         let md = re.matcher(text).find()
@@ -169,9 +168,9 @@ public func relaxed(text: String): String {
     return ""
 }
 
-// Strict URL scheme matching function
-public func strictMatchingScheme(exp: String, text: String): (String, String) {
-    let strictMatching = "(?i)(?:" + exp + ")(?-i)" + pathCont
+// Strict URL matching for the specific scheme for the first.
+public func strictMatchingScheme(scheme: String, text: String): (String, String) {
+    let strictMatching = "(?i)(?:" + scheme + ")\\b(?-i)" + pathCont
     try {
         let re = Regex(strictMatching)
         let md = re.matcher(text).find()
@@ -181,5 +180,57 @@ public func strictMatchingScheme(exp: String, text: String): (String, String) {
         }
     } catch (e: RegexException) {
         return ("", e.toString())
+    }
+}
+
+
+// Strict URL matching function for all.
+public func strictAll(text: String): ArrayList<String> {
+    let md = Regex(strictExp()).matcher(text).findAll()
+    let result = ArrayList<String>()
+    match (md) {
+        case Some(md) => 
+            for (r in md){
+                result.append(r.matchStr())
+            }
+            return result
+        case None => return result
+    }
+}
+
+// Relaxed URL matching function (includes emails and IPs) for all.
+public func relaxedAll(text: String): ArrayList<String> {
+    let result = ArrayList<String>()
+    for (re in relaxedExp()) {
+        let md = re.matcher(text).findAll()
+        match (md) {
+            case Some(md) => 
+                for (r in md){
+                    result.append(r.matchStr())
+                }
+            case None => continue
+        }
+    }
+    return result
+}
+
+// Strict URL matching for the specific scheme for all.
+public func strictMatchingSchemeAll(scheme: String, text: String): (ArrayList<String>, String) {
+    let strictMatching = "(?i)(?:" + scheme + ")\\b(?-i)" + pathCont
+    let result = ArrayList<String>()
+
+    try {
+        let re = Regex(strictMatching)
+        let md = re.matcher(text).findAll()
+        match (md) {
+            case Some(md) => 
+                for (r in md){
+                    result.append(r.matchStr())
+                }
+                return (result, "")
+            case None => return (result, "")
+        }
+    } catch (e: RegexException) {
+        return (result, e.toString())
     }
 }

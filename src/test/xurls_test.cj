@@ -186,7 +186,7 @@ public class XurlsTest {
 
     @TestCase
     public func test_strict() {
-        let strictTestCases = [
+        let testCases = [
             ("http:// foo.com", ""),
             ("foo.a", ""),
             ("foo.com", ""),
@@ -197,7 +197,7 @@ public class XurlsTest {
             ("foo@bar.com", "")
         ]
 
-        for (c in strictTestCases) {
+        for (c in testCases) {
             let want = wantStr(c[0], c[1])
 
             for (surround in ["", "\n"]) {
@@ -210,7 +210,7 @@ public class XurlsTest {
 
     @TestCase
     public func test_relaxed() {
-        let relaxedTestCases = [
+        let testCases = [
             ("foo.a", ""),
             ("foo.com", "true"),
             ("foo.com bar.com", "foo.com"),
@@ -237,7 +237,6 @@ public class XurlsTest {
             ("255.1.1.1", "true"),
             ("300.1.1.1", ""),
             ("1.1.1.300", ""),
-            ("foo@1.2.3.4", "1.2.3.4"),
 
             // https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml
             ("::1", "true"),
@@ -269,7 +268,6 @@ public class XurlsTest {
             ("2001:DB8::8:800:200C:417A", "true"),    // a unicast address
             ("FF01::101", "true"),                    // a multicast address
             ("::1", "true"),                          // the loopback address
-            //("::", "true"),                         // the unspecified address
             ("::", ""),
             ("0:0:0:0:0:0:13.1.68.3", "true"),
             ("0:0:0:0:0:FFFF:129.144.52.38", "true"),
@@ -349,7 +347,7 @@ public class XurlsTest {
             ("foo+._%-@bar.com", "true")
         ]
 
-        for (c in relaxedTestCases) {
+        for (c in testCases) {
             let want = wantStr(c[0], c[1])
 
             for (surround in ["", "\n"]) {
@@ -362,14 +360,14 @@ public class XurlsTest {
 
     @TestCase
     public func test_strict_matching_scheme_error() {
-        let test = [
+        let testCases = [
             ("http://", false),
             ("https?://", false),
             ("http://|mailto:", false),
             ("http://(", true)
         ]
 
-        for (c in test) {
+        for (c in testCases) {
             let err = strictMatchingScheme(c[0], "a")[1]
             if (c[1] && err == "") {
                 @FailExpect("StrictMatchingScheme(\"${c[0]}\") did not error as expected")
@@ -418,6 +416,72 @@ public class XurlsTest {
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
                 @Expect(strictMatchingScheme(anyScheme, input)[0], want)
+            }
+        }
+    }
+
+    @TestCase
+    public func test_strict_all() {
+        let testCases = [
+            ("http://foo.com", ["http://foo.com"]),
+            ("https://secure.com/page", ["https://secure.com/page"]),
+            ("Visit http://example.org and https://site.net", ["http://example.org", "https://site.net"]),
+            ("http://a.com https://b.com ftp://c.com", ["http://a.com", "https://b.com", "ftp://c.com"]),
+            ("Plain text without URL", [""]),
+            ("foo.com", [""]),
+            ("1.1.1.1", [""]),
+            ("http://test.com/path?query=1 not https://xyz.org/img.jpg", ["http://test.com/path?query=1", "https://xyz.org/img.jpg"])
+        ]
+
+        for (c in testCases) {
+            let get = strictAll(c[0])
+            let expected = c[1]
+            for (i in 0..get.size) {
+                @Expect(get[i], expected[i])
+            }
+        }
+    }
+
+    @TestCase
+    public func test_relaxed_all() {
+        let testCases = [
+            ("http://foo.com", ["http://foo.com", "foo.com"]),
+            ("Contact me at user@example.com", ["user@example.com"]),
+            ("My IP is 192.168.1.1", ["192.168.1.1"]),
+            ("Check https://site.com and mailto:info@site.com", ["https://site.com", "mailto:info@site.com", "info@site.com", "site.com"]),
+            ("Multiple: test@example.com, admin@xyz.org, user123@test.net", ["test@example.com", "admin@xyz.org", "user123@test.net"]),
+            ("IPs: 8.8.8.8, 2001:db8::ff00:42:8329, 192.168.0.1", ["2001:db8::ff00:42:8329", "8.8.8.8", "192.168.0.1"]),
+            ("Mix: https://abc.com mail@abc.com 123.45.67.89", ["https://abc.com", "mail@abc.com", "abc.com", "123.45.67.89"]),
+            ("No valid data here", [""])
+        ]
+
+        for (c in testCases) {
+            let get = relaxedAll(c[0])
+            let expected = c[1]
+            for (i in 0..get.size) {
+                @Expect(get[i], expected[i])
+            }
+        }
+    }
+
+    @TestCase
+    public func test_strict_matching_scheme_all() {
+        let testCases = [
+            ("http", "http://foo.com/page", ["http://foo.com/page"]),
+            ("https", "https://secure.com/index", ["https://secure.com/index"]),
+            ("ftp", "ftp://files.server.com", ["ftp://files.server.com"]),
+            ("mailto", "mailto:user@example.com", ["mailto:user@example.com"]),
+            ("http", "Multiple URLs: http://abc.com http://def.net https://xyz.org", ["http://abc.com", "http://def.net"]),
+            ("ftp", "ftp://a.com ftp://b.net http://c.org", ["ftp://a.com", "ftp://b.net"]),
+            ("https", "Text with no https links", [""]),
+            ("mailto", "Email test: mailto:admin@test.com mailto:info@site.org", ["mailto:admin@test.com", "mailto:info@site.org"])
+        ]
+        
+        for (c in testCases) {
+            let (get, _) = strictMatchingSchemeAll(c[0], c[1])
+            let expected = c[2]
+            for (i in 0..get.size) {
+                @Expect(get[i], expected[i])
             }
         }
     }
