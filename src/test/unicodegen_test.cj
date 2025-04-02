@@ -101,6 +101,8 @@ public class UnicodegenTest {
     public func test_writeUnicode() {
         try {
             let path = currentDir().info.path.join("src").join("unicode.cj")
+            let file = File(path, OpenOption.Open(true, false))
+
             //writeUnicode()
             let content = String.fromUtf8(File.readFrom(path))
             let allowed_ucs_char_exp = "¡-ᙿᚁ-\u{1fff}\u{200b}-‧\u{202a}-\u{202e}‰-⁞\u{2060}-\u{2fff}、-\u{d7ff}豈-﷏ﷰ-\u{ffef}𐀀-\u{0001fffd}𠀀-\u{0002fffd}𰀀-\u{0003fffd}\u{00040000}-\u{0004fffd}\u{00050000}-\u{0005fffd}\u{00060000}-\u{0006fffd}\u{00070000}-\u{0007fffd}\u{00080000}-\u{0008fffd}\u{00090000}-\u{0009fffd}\u{000a0000}-\u{000afffd}\u{000b0000}-\u{000bfffd}\u{000c0000}-\u{000cfffd}\u{000d0000}-\u{000dfffd}\u{000e1000}-\u{000efffd}"

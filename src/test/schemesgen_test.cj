@@ -66,6 +66,7 @@ public class SchemegenTest {
     public func test_write_schemes() {
         try {
             let path = currentDir().info.path.join("src").join("schemes.cj")
+            let file = File(path, OpenOption.Open(true, false))
             let schemeList = schemeList()
             writeSchemes(schemeList)
             let content = String.fromUtf8(File.readFrom(path))
