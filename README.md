@@ -11,7 +11,7 @@
 
 ## 介绍
 
-xurls4cj 使用正则表达式从文本中提取 URL。
+xurls4cj 使用正则表达式从文本中精准识别并提取 URL，同时支持提取电子邮箱地址、IP 地址（包括IPv4/IPv6格式）。
 
 项目参考自：https://github.com/mvdan/xurls
 
