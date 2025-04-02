@@ -32,6 +32,7 @@ let schemes: Array<String> = [
     "beshare", 
     "bitcoin", 
     "bitcoincash", 
+    "bl", 
     "blob", 
     "bluetooth", 
     "bolo", 
