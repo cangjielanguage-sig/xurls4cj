@@ -37,8 +37,8 @@ public class TldsgenTest {
 
     @TestCase
     public func test_write_tlds() {
-        let path = currentDir().info.path.join("src").join("tlds.cj")
         try {
+            let path = currentDir().info.path.join("src").join("tlds.cj")
             //let tldList = tldList()
             //writeTlds(tldList)
             let content = String.fromUtf8(File.readFrom(path))
