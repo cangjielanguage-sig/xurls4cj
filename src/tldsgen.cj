@@ -1,5 +1,5 @@
 package xurls4cj
-
+/*
 import net.http.*
 import net.tls.*
 import std.collection.*
@@ -11,7 +11,7 @@ import std.os.*
 import std.regex.*
 import std.unicode.*
 
-let tldPath = getRootPath("tlds.cj", module: "xurls4cj")
+let tldPath = getRootPath(Path("src").join("tlds.cj").toString(), module: "xurls4cj")
 
 var tldsTmpl = """
 package xurls4cj
@@ -25,12 +25,26 @@ package xurls4cj
 let TLDs: Array<String> = [
 """
 
+let illegalTldChars: Array<UInt32> = [
+    0x094D, 0x0C4D, 0x0BCD
+]
+
+
 func cleanTLD(tld: String): String {
     let tldLower = tld.toLower()
     if (tldLower.startsWith("xn--")) {
         return ""
     }
-    return tldLower
+
+    let builder = StringBuilder()
+    for (c in tldLower) {
+        if (illegalTldChars.contains(UInt32(c))) {
+            builder.append("\\u{${c}}")
+        }else {
+            builder.append(Rune(c))
+        }
+    }
+    return builder.toString()
 }
 
 
@@ -111,4 +125,4 @@ func writeTlds(tlds: ArrayList<String>) {
         throw Exception("cannot write to ${tldPath}")
     }
 
-}
+}*/

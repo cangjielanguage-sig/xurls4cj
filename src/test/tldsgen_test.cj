@@ -6,10 +6,11 @@ import std.os.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import xurls4cj.*
+import xurls4cj.tool.*
 
 @Test
 public class TldsgenTest {
-    @TestCase
+    /*@TestCase
     public func test_clean_tld() {
         @Expect(cleanTLD("ASDF"), "asdf")
         @Expect(cleanTLD("aSdF"), "asdf")
@@ -34,20 +35,15 @@ public class TldsgenTest {
         @Expect(tldList.contains("الاردن"), true)
         @Expect(tldList.contains("католик"), true)
     }
-
+*/
     @TestCase
-    public func test_write_tlds() {
-       
-            let path = getRootPath("tlds.cj", module: "xurls4cj")
-            let file = File(path, OpenOption.Open(true, false))
-            //let tldList = tldList()
-            //writeTlds(tldList)
-            let content = String.fromUtf8(File.readFrom(path))
-            @Expect(content.contains("package xurls4cj"))
+    public func test_tld_file() {
+        let path = getRootPath(Path("src").join("tlds.cj").toString(), module: "xurls4cj")
+        let content = String.fromUtf8(File.readFrom(path))
+        @Expect(content.contains("package xurls4cj"))
 
-            // TODO IllegalArgumentException: Invalid utf8 byte sequence.
-            //for (i in 0..tldList.size) {
-            //    @Expect(TLDs[i], tldList[i])
-            //}
+        //for (i in 0..tldList.size) {
+        //    @Expect(TLDs[i], tldList[i])
+        //}
     }
 }

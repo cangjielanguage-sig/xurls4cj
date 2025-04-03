@@ -1,4 +1,4 @@
-package xurls4cj
+package xurls4cj.tool
 
 import cangjie_toml.cangjie_toml.*
 import std.fs.Path as LocalPath
@@ -9,7 +9,7 @@ import std.os.*
 // Reference:
 // https://gitcode.com/PermissionDog/cjfs
 
-func getRootPath(path: String, module!: String = ""): LocalPath {
+public func getRootPath(path: String, module!: String = ""): LocalPath {
     // 仅从当前目录获取文件
     if (module == "") {
         return LocalPath(path)

@@ -6,15 +6,15 @@ import net.http.*
 import net.tls.*
 import std.collection.*
 import std.fs.*
+import std.fs.Path as LocalPath
 import std.io.*
 import std.log.*
-import std.fs.Path as LocalPath
 import std.regex.*
 import std.unicode.*
 
 public func getRootPath(path: String, module!: String = ""): LocalPath {
     if (module == "") {
-        return LocalPath(path).join("src")
+        return LocalPath(path)
     }
 
     try {
@@ -62,7 +62,8 @@ func getCjpmPath(module: String): LocalPath {
 }
 
 func generateSchemesFile() {
-    let schemePath = getRootPath("schemes.cj", module: "xurls4cj")
+    let path = LocalPath("src").join("schemes.cj").toString()
+    let schemePath = getRootPath(path, module: "xurls4cj")
     var schemesTmpl = """
 package xurls4cj
 
@@ -127,7 +128,8 @@ let schemes: Array<String> = [
 }
 
 func generateTldFile() {
-    let tldPath = getRootPath("tlds.cj", module: "xurls4cj")
+    let path = LocalPath("src").join("tlds.cj").toString()
+    let tldPath = getRootPath(path, module: "xurls4cj")
     var tldsTmpl = """
 package xurls4cj
 
@@ -221,7 +223,8 @@ let TLDs: Array<String> = [
 }
 
 func generateUnicodeFile() {
-    let unicodePath = getRootPath("unicode.cj", module: "xurls4cj")
+    let path = LocalPath("src").join("unicode.cj").toString()
+    let unicodePath = getRootPath(path, module: "xurls4cj")
     var unicodeTmpl = """
 package xurls4cj
 
@@ -386,9 +389,10 @@ package xurls4cj
 
 main(): Int64 {
     match (getArgs()[0]) {
-        case "pre-build" => generateSchemesFile()
-        case "post-build" => generateTldFile()
-        //case "pre-run" => generateUnicodeFile()
+        case "pre-run" => 
+            generateSchemesFile()
+            generateTldFile()
+            generateUnicodeFile()
         case _ => 0
     }
 }

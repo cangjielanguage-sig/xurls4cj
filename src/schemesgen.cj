@@ -1,5 +1,5 @@
 package xurls4cj
-
+/*
 import net.http.*
 import net.tls.*
 import std.collection.*
@@ -8,7 +8,7 @@ import std.io.*
 import std.log.*
 import std.os.*
 
-let schemePath = getRootPath("schemes.cj", module: "xurls4cj")
+let schemePath = getRootPath(Path("src").join("schemes.cj").toString(), module: "xurls4cj")
 
 var schemesTmpl = """
 package xurls4cj
@@ -76,3 +76,4 @@ func writeSchemes(schemes: ArrayList<String>) {
         throw Exception("cannot write to ${schemePath}")
     }
 }
+*/
