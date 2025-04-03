@@ -11,7 +11,8 @@ import std.os.*
 import std.regex.*
 import std.unicode.*
 
-let tldPath = currentDir().info.path.join("src").join("tlds.cj")
+let tldPath = getRootPath("tlds.cj", module: "xurls4cj")
+
 var tldsTmpl = """
 package xurls4cj
 

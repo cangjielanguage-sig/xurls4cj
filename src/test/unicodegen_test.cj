@@ -99,8 +99,8 @@ public class UnicodegenTest {
 
     @TestCase
     public func test_writeUnicode() {
-        try {
-            let path = currentDir().info.path.join("src").join("unicode.cj")
+
+            let path = getRootPath("unicodes.cj", module: "xurls4cj")
             let file = File(path, OpenOption.Open(true, false))
 
             //writeUnicode()
@@ -115,8 +115,6 @@ public class UnicodegenTest {
             @Expect(allowedUcsChar, allowed_ucs_char_exp)
             //@Expect(allowedUcsCharMinusPunc.size, allowed_ucs_char_minus_punc_exp.size) 
             //@Expect(allowedUcsCharMinusPunc, allowed_ucs_char_minus_punc_exp)
-        } catch (_: FSException) {
-            // skip test when serving as a third-party library
-        }
+
     }
 }

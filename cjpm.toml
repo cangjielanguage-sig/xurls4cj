@@ -1,4 +1,5 @@
 [dependencies]
+  cangjie_toml = {git = "https://gitcode.com/PermissionDog/cangjie_toml.git"}
 
 [package]
   cjc-version = "0.53.18"

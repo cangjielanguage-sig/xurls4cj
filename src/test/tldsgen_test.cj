@@ -37,8 +37,8 @@ public class TldsgenTest {
 
     @TestCase
     public func test_write_tlds() {
-        try {
-            let path = currentDir().info.path.join("src").join("tlds.cj")
+       
+            let path = getRootPath("tlds.cj", module: "xurls4cj")
             let file = File(path, OpenOption.Open(true, false))
             //let tldList = tldList()
             //writeTlds(tldList)
@@ -49,8 +49,5 @@ public class TldsgenTest {
             //for (i in 0..tldList.size) {
             //    @Expect(TLDs[i], tldList[i])
             //}
-        } catch (_: FSException) {
-            // skip test when serving as a third-party library
-        }
     }
 }

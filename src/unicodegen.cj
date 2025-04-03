@@ -6,7 +6,8 @@ import std.fs.*
 import std.os.*
 import std.unicode.*
 
-let unicodePath = currentDir().info.path.join("src").join("unicode.cj")
+let unicodePath = getRootPath("unicode.cj", module: "xurls4cj")
+
 var unicodeTmpl = """
 package xurls4cj
 

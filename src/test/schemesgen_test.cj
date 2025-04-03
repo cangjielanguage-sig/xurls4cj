@@ -64,9 +64,7 @@ public class SchemegenTest {
 
     @TestCase
     public func test_write_schemes() {
-        try {
-            let path = currentDir().info.path.join("src").join("schemes.cj")
-            let file = File(path, OpenOption.Open(true, false))
+            let path = getRootPath("schemes.cj", module: "xurls4cj")
             let schemeList = schemeList()
             writeSchemes(schemeList)
             let content = String.fromUtf8(File.readFrom(path))
@@ -74,8 +72,5 @@ public class SchemegenTest {
             for (i in 0..schemeList.size) {
                 @Expect(schemes[i], schemeList[i])
             }
-        } catch (_: FSException) {
-            // skip test when serving as a third-party library
-        }
     }
 }
