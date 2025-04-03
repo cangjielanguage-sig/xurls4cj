@@ -219,13 +219,25 @@ let TLDs: Array<String> = [
         throw Exception("Cannot write to ${tldPath}")
     }
 }
-/*
+
 func generateUnicodeFile() {
     let unicodePath = getRootPath("unicode.cj", module: "xurls4cj")
     var unicodeTmpl = """
 package xurls4cj
 
 """
+    let illegalChars: Array<UInt32> = [
+        0x202A, 0x202E, 0x061C, 0x0E4E, 0x0F84, 0x1734, 0x180B, 0x303E, 0xA9C0, 0xFE0F, 0x1046, 0x10D, 0x1A47, 0x1A99, 0xBCA0
+    ]
+
+    func escapeRune(r: UInt32): String {
+        if(illegalChars.contains(r)) {
+            return "\\u{${r}}"
+        } else{
+            return "${Rune(r)}"
+        }
+    }
+
     func removeRune(ranges: ArrayList<(UInt32, UInt32)>, cp: UInt32): ArrayList<(UInt32, UInt32)> {
         var i = 0
         while (i < ranges.size) {
@@ -262,12 +274,12 @@ package xurls4cj
     func characterClassContents(ranges: ArrayList<(UInt32, UInt32)>): StringBuilder {
         var builder = StringBuilder()
         for (i in 0..ranges.size) {
-            builder.append(Rune(ranges[i][0]))
+            builder.append(escapeRune(ranges[i][0]))
             if (ranges[i][0] == ranges[i][1]) {
                 continue
             }
             builder.append("-")
-            builder.append(Rune(ranges[i][1]))
+            builder.append(escapeRune(ranges[i][1]))
         }
         return builder
     }
@@ -370,7 +382,7 @@ package xurls4cj
     } else {
         throw Exception("cannot write to ${unicodePath}")
     }
-}*/
+}
 
 main(): Int64 {
     match (getArgs()[0]) {
