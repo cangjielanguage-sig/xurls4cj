@@ -100,7 +100,7 @@ public class UnicodegenTest {
     @TestCase
     public func test_writeUnicode() {
 
-            let path = getRootPath("unicodes.cj", module: "xurls4cj")
+            let path = getRootPath("unicode.cj", module: "xurls4cj")
             let file = File(path, OpenOption.Open(true, false))
 
             //writeUnicode()
