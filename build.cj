@@ -1,6 +1,5 @@
 // build.cj
 
-import std.os.*
 
 import net.http.*
 import net.tls.*
@@ -9,6 +8,7 @@ import std.fs.*
 import std.fs.Path as LocalPath
 import std.io.*
 import std.log.*
+import std.os.*
 import std.regex.*
 import std.unicode.*
 
@@ -17,11 +17,7 @@ public func getRootPath(path: String, module!: String = ""): LocalPath {
         return LocalPath(path)
     }
 
-    try {
-        return getCjpmPath(module).join("src").join(path)
-    } catch (_: Exception) {
-        return LocalPath(path)
-    }
+    return getCjpmPath(module).join(path)
 }
 
 
@@ -56,9 +52,13 @@ func getCjpmPath(module: String): LocalPath {
         }
     }
 
-    return homeDir().info.path
-        .join(".cjpm").join("git")
-        .join(module).join(commitId)
+    if (commitId == "") {
+        return LocalPath("")
+    } else {
+        return homeDir().info.path
+            .join(".cjpm").join("git")
+            .join(module).join(commitId)        
+    }
 }
 
 func generateSchemesFile() {
