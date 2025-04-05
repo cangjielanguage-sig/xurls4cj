@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-94.3%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-99.2%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -23,15 +23,17 @@ xurls4cj 使用正则表达式从文本中精准识别并提取 URL，同时支�
 
 - 支持严格的 URL scheme 匹配模式，只匹配特定 scheme 的 URL
 
-- 基于RFC 3987和RFC 4291标准，支持ASCII与Unicode域名，同时兼容多种官方与非官方URL Scheme
+- 引入 AOT（Ahead-of-Time）编译方式，在运行时实时从官网更新 URL scheme、TLD（顶级域名）等数据，确保匹配规则始终最新
+
+- 基于RFC 3987和RFC 4291标准，支持ASCII与Unicode域名，同时兼容多种官方与非官方URL scheme
 
 - 可应用于文本处理、日志分析、网络爬虫等多个场景
 
 ### 项目计划
 
-1. 2025年3月发布 1.0.0 版本
+1. 2025年4月发布 1.0.0 版本
 
-2. 对项目进行后续维护，及时更新 URL Scheme 列表
+2. 对项目进行后续维护
 
 ## 项目架构
 
@@ -49,22 +51,17 @@ xurls4cj 使用正则表达式从文本中精准识别并提取 URL，同时支�
 │   └── feature_api.md          # 特性接口文档
 ├── src                         # 源码目录
 │   └── schemes.cj              # URL 方案列表
-│   └── schemesgen.cj           # 生成和解析 URL 方案的工具模块  
 │   └── tlds_pseudo.cj          # 伪顶级域名列表
 │   └── tlds.cj                 # 顶级域名列表  
-│   └── tldsgen.cj              # 生成顶级域名的工具模块  
 │   └── unicode.cj              # 允许的 Unicode 字符范围
-│   └── unicodegen.cj           # 生成允许的 Unicode 字符范围的工具模块
 │   └── xurls.cj                # 提取 URL 的核心正则匹配引擎
 │   └── test                    # 测试代码目录
-│       └── schemesgen_test.cj  # schemesgen 相关功能的测试  
-│       └── tldsgen_test.cj     # tldsgen 相关功能的测试  
-│       └── unicodegen_test.cj  # unicodegen 相关功能的测试  
 │       └── xurls_test.cj       # xurls 相关功能的测试
-├── cjpm.toml
-├── CHANGLOG.md
-├── README.md                   
-└── LICENSE
+├── build.cj                    # 构建脚本
+├── cjpm.toml                   # 项目配置文件
+├── CHANGLOG.md                 # 变更日志
+├── README.md                   # 项目介绍
+└── LICENSE                     # 许可证
 ```
 
 ### 接口说明
@@ -86,6 +83,10 @@ xurls4cj 使用正则表达式从文本中精准识别并提取 URL，同时支�
 cjpm update
 cjpm build
 ```
+
+### 构建脚本
+
+将`build.cj`文件移动至仓颉项目主目录下，即与`cjpm.toml`同级
 
 ### 功能示例
 #### 严格匹配
