@@ -140,16 +140,31 @@ package xurls4cj
 //   - https://publicsuffix.org/list/effective_tld_names.dat
 
 let TLDs: Array<String> = [
-    """
+"""
     var tldSet: Map<String, Bool> = HashMap<String, Bool>()
     let tlds = ArrayList<String>()
+
+    let illegalChar = Array<UInt32>([
+        0x094D, 0x0C4D, 0x0BCD
+    ])
 
     func cleanTLD(tld: String): String {
         let tldLower = tld.toLower()
         if (tldLower.startsWith("xn--")) {
             return ""
         }
-        return tldLower
+
+        let runeArr = tldLower.toRuneArray()
+        let builder = StringBuilder()
+        for(c in runeArr) {
+            let currentChar = UInt32(c)
+            if(illegalChar.contains(currentChar)) {
+                builder.append("\\u{${currentChar}}")
+            } else{
+                builder.append(c)                
+            }
+        }
+        return builder.toString()        
     }
 
     func fetchFromURL(url: String, pat: String, tldSet: Map<String, Bool>) {
@@ -229,17 +244,6 @@ func generateUnicodeFile() {
 package xurls4cj
 
 """
-    let illegalChars: Array<UInt32> = [
-        0x202A, 0x202E, 0x061C, 0x0E4E, 0x0F84, 0x1734, 0x180B, 0x303E, 0xA9C0, 0xFE0F, 0x1046, 0x10D, 0x1A47, 0x1A99, 0xBCA0
-    ]
-
-    func escapeRune(r: UInt32): String {
-        if(illegalChars.contains(r)) {
-            return "\\u{${r}}"
-        } else{
-            return "${Rune(r)}"
-        }
-    }
 
     func removeRune(ranges: ArrayList<(UInt32, UInt32)>, cp: UInt32): ArrayList<(UInt32, UInt32)> {
         var i = 0
@@ -277,12 +281,12 @@ package xurls4cj
     func characterClassContents(ranges: ArrayList<(UInt32, UInt32)>): StringBuilder {
         var builder = StringBuilder()
         for (i in 0..ranges.size) {
-            builder.append(escapeRune(ranges[i][0]))
+            builder.append("\\u{${ranges[i][0]}}")
             if (ranges[i][0] == ranges[i][1]) {
                 continue
             }
             builder.append("-")
-            builder.append(escapeRune(ranges[i][1]))
+            builder.append("\\u{${ranges[i][0]}}")
         }
         return builder
     }
