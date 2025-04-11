@@ -82,9 +82,16 @@ cjpm update
 cjpm build
 ```
 
-### 构建脚本
+### 构建脚本（可选）
 
-将`build.cj`文件移动至仓颉项目主目录下，即与`cjpm.toml`同级
+项目中`schemes.cj`和`tlds.cj`是基于以下数据源动态生成的：
+- [IANA URI Schemes](https://www.iana.org/assignments/uri-schemes/uri-schemes-1.csv)
+- [IANA TLDs](https://data.iana.org/TLD/tlds-alpha-by-domain.txt)
+- [Public Suffix List](https://publicsuffix.org/list/effective_tld_names.dat)
+
+仓库中已包含截至最新提交时的预生成版本。如果您希望始终使用最新数据，请将`build.cj`文件移动至仓颉项目主目录下（即与`cjpm.toml`同级），这样编译时相关文件将更新为最新内容。
+
+请注意，仓库会定期更新这些文件，因此您可以放心跳过此步，不会影响项目的正常运行。
 
 ### 功能示例
 #### 严格匹配
