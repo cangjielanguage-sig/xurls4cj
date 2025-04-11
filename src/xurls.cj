@@ -88,9 +88,6 @@ let schemesUnofficial = [
     "zoomus"            // Zoom (mobile) 
 ]
 
-// AnyScheme can be passed to StrictMatchingScheme to match any possibly valid scheme, and not just the known ones.
-let anyScheme = "(?:[a-zA-Z][a-zA-Z.\\-+]*://|" + anyOf(schemesNoAuthority) + ":)"
-
 
 func anyOf(arr: Array<String>): String {
     let b = StringBuilder()

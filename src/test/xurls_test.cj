@@ -409,6 +409,8 @@ public class XurlsTest {
             ("randomtexthttp://foo.bar/etc", "true"),
             ("mailto:foo", "true")
         ]
+        // AnyScheme can be passed to StrictMatchingScheme to match any possibly valid scheme, and not just the known ones.
+        let anyScheme = "(?:[a-zA-Z][a-zA-Z.\\-+]*://|" + anyOf(schemesNoAuthority) + ":)"
         
         for (c in testCases) {
             let want = wantStr(c[0], c[1])
