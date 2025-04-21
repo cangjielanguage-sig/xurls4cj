@@ -356,26 +356,6 @@ public class XurlsTest {
         }
     }
 
-
-    @TestCase
-    public func test_strict_matching_scheme_error() {
-        let testCases = [
-            ("http://", false),
-            ("https?://", false),
-            ("http://|mailto:", false),
-            ("http://(", true)
-        ]
-
-        for (c in testCases) {
-            let err = strictMatchingScheme(c[0], "a")[1]
-            if (c[1] && err == "") {
-                @FailExpect("StrictMatchingScheme(\"${c[0]}\") did not error as expected")
-            } else if (!c[1] && err != "") {
-                @FailExpect("StrictMatchingScheme(\"${c[0]}\") unexpectedly errored")
-            }
-        }
-    }
-
     @TestCase
     public func test_strict_matching_scheme() {
         let testCases = [
@@ -396,7 +376,7 @@ public class XurlsTest {
             
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(strictMatchingScheme("http://|ftps?://|mailto:", input)[0], want)
+                @Expect(strictMatchingScheme("http://|ftps?://|mailto:", input), want)
             }
         }
     }
@@ -416,7 +396,7 @@ public class XurlsTest {
             let want = wantStr(c[0], c[1])
             for (surround in ["", "\n"]) {
                 let input = surround + c[0] + surround
-                @Expect(strictMatchingScheme(anyScheme, input)[0], want)
+                @Expect(strictMatchingScheme(anyScheme, input), want)
             }
         }
     }
@@ -479,7 +459,7 @@ public class XurlsTest {
         ]
         
         for (c in testCases) {
-            let (get, _) = strictMatchingSchemeAll(c[0], c[1])
+            let get = strictMatchingSchemeAll(c[0], c[1])
             let expected = c[2]
             for (i in 0..get.size) {
                 @Expect(get[i], expected[i])

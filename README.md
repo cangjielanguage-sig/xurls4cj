@@ -191,18 +191,12 @@ main(): Int64 {
         Try connecting via ssh://192.168.1.1 for remote access.
     """
 
-    let (url, err1) = strictMatchingScheme("https", text)
-    match (err1) {
-        case None => println(url)
-        case Some(e) => throw e
-    }
+    let url = strictMatchingScheme("https", text)
+    let urls = strictMatchingSchemeAll("ftp", text)
 
-    let (urls, err2) = strictMatchingSchemeAll("ftp", text)
-    match (err2) {
-        case None => println(urls)
-        case Some(e) => throw e
-    }
-
+    println(url)
+    println(urls)
+    
     return 0
 }
 ```

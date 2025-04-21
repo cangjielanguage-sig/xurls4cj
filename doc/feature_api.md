@@ -25,9 +25,9 @@ public func relaxed(text: String): String
 * 执行特定 scheme 的严格 URL 匹配，仅返回符合指定 scheme 的第一个匹配 URL
 * 参数scheme-需要匹配的 URL scheme（如 http、https）
 * 参数text-需要匹配的输入文本
-* 返回值-第一个元素为匹配到的 URL，第二个元素为异常
+* 返回值-匹配到的 URL
 */
-public func strictMatchingScheme(scheme: String, text: String): (String, Option<Exception>) 
+public func strictMatchingScheme(scheme: String, text: String): String 
 
 /*
 * 执行严格的 URL 匹配，返回文本中所有符合规则的 URL
@@ -48,7 +48,7 @@ public func relaxedAll(text: String): ArrayList<String>
 * 执行特定 scheme 的严格 URL 匹配，返回文本中所有符合指定 scheme 的 URL
 * 参数scheme-需要匹配的 URL scheme（如 http、https）
 * 参数text-需要匹配的输入文本
-* 返回值-第一个元素为匹配到的所有 URL 的列表，第二个元素为异常
+* 返回值-匹配到的所有 URL 的列表
 */
-public func strictMatchingSchemeAll(scheme: String, text: String): (ArrayList<String>, Option<Exception>) 
+public func strictMatchingSchemeAll(scheme: String, text: String): ArrayList<String>
 ```
