@@ -89,6 +89,7 @@ cjpm build
 - [IANA TLDs](https://data.iana.org/TLD/tlds-alpha-by-domain.txt)
 - [Public Suffix List](https://publicsuffix.org/list/effective_tld_names.dat)
 
+
 仓库中已包含截至最新提交时的预生成版本。如果您希望始终使用最新数据，请将`build.cj`文件移动至仓颉项目主目录下（即与`cjpm.toml`同级），这样编译时相关文件将更新为最新内容。
 
 请注意，仓库会定期更新这些文件，因此您可以放心跳过此步，不会影响项目的正常运行。
@@ -190,11 +191,17 @@ main(): Int64 {
         Try connecting via ssh://192.168.1.1 for remote access.
     """
 
-    let (url, _) = strictMatchingScheme("https", text)
-    let (urls, _) = strictMatchingSchemeAll("ftp", text)
+    let (url, err1) = strictMatchingScheme("https", text)
+    match (err1) {
+        case None => println(url)
+        case Some(e) => throw e
+    }
 
-    println(url)
-    println(urls)
+    let (urls, err2) = strictMatchingSchemeAll("ftp", text)
+    match (err2) {
+        case None => println(urls)
+        case Some(e) => throw e
+    }
 
     return 0
 }

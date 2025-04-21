@@ -166,17 +166,17 @@ public func relaxed(text: String): String {
 }
 
 // Strict URL matching for the specific scheme for the first.
-public func strictMatchingScheme(scheme: String, text: String): (String, String) {
+public func strictMatchingScheme(scheme: String, text: String): (String, Option<Exception>) {
     let strictMatching = "(?i)(?:" + scheme + ")\\b(?-i)" + pathCont
     try {
         let re = Regex(strictMatching)
         let md = re.matcher(text).find()
         match (md) {
-            case Some(md) => return (md.matchStr(), "")
-            case None => return ("", "")
+            case Some(md) => return (md.matchStr(), None)
+            case None => return ("", None)
         }
     } catch (e: RegexException) {
-        return ("", e.toString())
+        return ("", e)
     }
 }
 
@@ -212,7 +212,7 @@ public func relaxedAll(text: String): ArrayList<String> {
 }
 
 // Strict URL matching for the specific scheme for all.
-public func strictMatchingSchemeAll(scheme: String, text: String): (ArrayList<String>, String) {
+public func strictMatchingSchemeAll(scheme: String, text: String): (ArrayList<String>, Option<Exception>) {
     let strictMatching = "(?i)(?:" + scheme + ")\\b(?-i)" + pathCont
     let result = ArrayList<String>()
 
@@ -224,10 +224,10 @@ public func strictMatchingSchemeAll(scheme: String, text: String): (ArrayList<St
                 for (r in md) {
                     result.append(r.matchStr())
                 }
-                return (result, "")
-            case None => return (result, "")
+                return (result, None)
+            case None => return (result, None)
         }
     } catch (e: RegexException) {
-        return (result, e.toString())
+        return (result, e)
     }
 }
