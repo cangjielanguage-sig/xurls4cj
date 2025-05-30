@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "xurls",
+        "License": "MIT License",
+        "License File": "LICENSE",
+        "Version Number": "2.6.0",
+        "Owner" : "mvdan@mvdan.cc",
+        "Upstream URL": "https://github.com/mvdan/xurls",
+        "Description": "Extract urls from text using regular expressions. "
+    }
+]
