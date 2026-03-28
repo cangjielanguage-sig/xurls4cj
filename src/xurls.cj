@@ -140,14 +140,14 @@ func relaxedExp(): Array<Regex> {
     let regexEmail = Regex(email)
     let regexWebURL = Regex(webURL)
  
-    return Array<Regex>([regexStrict, regexWebURL, regexEmail, regexIPv6])
+    return [regexStrict, regexWebURL, regexEmail, regexIPv6]
 }
 
 // Strict URL matching function for the first.
 public func strict(text: String): String {
-    let md = Regex(strictExp()).matcher(text).find()
+    let md = Regex(strictExp()).find(text)
     match (md) {
-        case Some(md) => return md.matchStr()
+        case Some(md) => return md.matchString()
         case None => return ""
     }
 }
@@ -155,10 +155,10 @@ public func strict(text: String): String {
 // Relaxed URL matching function (includes emails and IPs) for the first.
 public func relaxed(text: String): String {
     for (re in relaxedExp()) {
-        let md = re.matcher(text).find()
+        let md = re.find(text)
         match (md) {
             case Some(md) => 
-                return md.matchStr()
+                return md.matchString()
             case None => continue
         }
     }
@@ -169,9 +169,9 @@ public func relaxed(text: String): String {
 public func strictMatchingScheme(scheme: String, text: String): String {
     let strictMatching = "(?i)(?:" + scheme + ")\\b(?-i)" + pathCont
     let re = Regex(strictMatching)
-    let md = re.matcher(text).find()
+    let md = re.find(text)
     match (md) {
-        case Some(md) => return md.matchStr()
+        case Some(md) => return md.matchString()
         case None => return ""
     }
 }
@@ -179,29 +179,21 @@ public func strictMatchingScheme(scheme: String, text: String): String {
 
 // Strict URL matching function for all.
 public func strictAll(text: String): ArrayList<String> {
-    let md = Regex(strictExp()).matcher(text).findAll()
+    let md = Regex(strictExp()).findAll(text)
     let result = ArrayList<String>()
-    match (md) {
-        case Some(md) => 
-            for (r in md) {
-                result.append(r.matchStr())
-            }
-            return result
-        case None => return result
+    for (r in md) {
+        result.add(r.matchString())
     }
+    return result
 }
 
 // Relaxed URL matching function (includes emails and IPs) for all.
 public func relaxedAll(text: String): ArrayList<String> {
     let result = ArrayList<String>()
     for (re in relaxedExp()) {
-        let md = re.matcher(text).findAll()
-        match (md) {
-            case Some(md) => 
-                for (r in md) {
-                    result.append(r.matchStr())
-                }
-            case None => continue
+        let md = re.findAll(text)
+        for (r in md) {
+            result.add(r.matchString())
         }
     }
     return result
@@ -213,13 +205,9 @@ public func strictMatchingSchemeAll(scheme: String, text: String): ArrayList<Str
     let result = ArrayList<String>()
 
     let re = Regex(strictMatching)
-    let md = re.matcher(text).findAll()
-    match (md) {
-        case Some(md) => 
-            for (r in md) {
-                result.append(r.matchStr())
-            }
-            return result
-        case None => return result
+    let md = re.findAll(text)
+    for (r in md) {
+        result.add(r.matchString())
     }
+    return result
 }
